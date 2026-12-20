@@ -13,8 +13,6 @@
 ![IP SLA](https://img.shields.io/badge/Failover-IP_SLA-FB7185?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-9D174D?style=for-the-badge)
 
-[Overview](#-overview) · [Topology](#-topology) · [Design](#-design-summary) · [Evidence](#-evidence-walkthrough) · [Results](#-test-results) · [Limitations](#-observations-and-limitations) · [Next steps](#-possible-next-steps)
-
 </div>
 
 ---
@@ -37,24 +35,14 @@ The lab tests normal operation, a failure of the Internet link, and recovery. Th
 
 ---
 
-## 🗺️ Topology
+## 01 · 🧭 Network design
 
-```mermaid
-flowchart LR
-  HUB["Hub-1<br/>HQ LAN 192.168.100.0/24"]
-  BR["Branch-1<br/>Branch LAN 192.168.200.0/24"]
-  MPLS["Prov-MPLS<br/>private WAN"]
-  INET["Prov-INET<br/>public Internet"]
-  HUB -- "10.10.10.0/24 - Tunnel1 192.168.1.0/24" --- MPLS
-  MPLS -- "10.20.20.0/24" --- BR
-  HUB -- "172.16.10.0/24 - Tunnel2 192.168.2.0/24" --- INET
-  INET -- "172.16.20.0/24" --- BR
-```
+![bar](https://img.shields.io/badge/01-NETWORK%20DESIGN-701A75?style=for-the-badge&labelColor=C026D3)
 
-
-![Topology](images/01-topology.png)
-
-*Figure 1 – CML topology showing Hub-1, Branch-1, Prov-MPLS, Prov-INET, and the transport and tunnel subnets.*
+<p align="center">
+  <img src="images/01-topology.png" alt="CML topology" width="95%">
+</p>
+<p align="center"><em>Figure 01 · CML topology showing Hub-1, Branch-1, Prov-MPLS, Prov-INET, and the transport and tunnel subnets.</em></p>
 
 ### Addressing
 
@@ -84,7 +72,9 @@ flowchart LR
 
 ---
 
-## 🔐 Design summary
+## 02 · 🔐 Design summary
+
+![bar](https://img.shields.io/badge/02-TUNNELS%20%C2%B7%20IPSEC%20%C2%B7%20IP%20SLA-701A75?style=for-the-badge&labelColor=C026D3)
 
 | Area | Choice |
 |---|---|
@@ -157,111 +147,223 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ---
 
-## 🧪 Evidence walkthrough
+## 03 · 🧱 Underlay addressing and routes
 
-### Phase 1 · Underlay addressing and routing
+![bar](https://img.shields.io/badge/03-UNDERLAY%20ADDRESSING%20AND%20ROUTES-701A75?style=for-the-badge&labelColor=C026D3)
 
-![Hub-1 interfaces and routes](images/02-hub1-interfaces-routes.png)
-*Figure 2 – Hub-1 has all interfaces up/up, and static routes to the remote transport subnets and the Branch LAN with no gateway of last resort.*
+### Site routers
 
-![Branch-1 interfaces and routes](images/03-branch1-interfaces-routes.png)
-*Figure 3 – Branch-1 mirrors Hub-1, with its own routes to the Hub transport subnets and the Hub LAN.*
+<p align="center">
+  <img src="images/02-hub1-interfaces-routes.png" alt="Hub-1 interfaces and routes" width="95%">
+</p>
+<p align="center"><em>Figure 02 · Hub-1 has all interfaces up/up, and static routes to the remote transport subnets and the Branch LAN with no gateway of last resort.</em></p>
 
-![Prov-MPLS interfaces and routes](images/04-prov-mpls-interfaces-routes.png)
-*Figure 4 – Prov-MPLS has only connected and local routes for the two MPLS subnets.*
+<p align="center">
+  <img src="images/03-branch1-interfaces-routes.png" alt="Branch-1 interfaces and routes" width="95%">
+</p>
+<p align="center"><em>Figure 03 · Branch-1 mirrors Hub-1, with its own routes to the Hub transport subnets and the Hub LAN.</em></p>
 
-![Prov-INET interfaces and routes](images/05-prov-inet-interfaces-routes.png)
-*Figure 5 – Prov-INET has only connected and local routes for the two Internet subnets.*
+### Provider routers
 
-### Phase 2 · Underlay reachability and SSH
+<p align="center">
+  <img src="images/04-prov-mpls-interfaces-routes.png" alt="Prov-MPLS interfaces and routes" width="95%">
+</p>
+<p align="center"><em>Figure 04 · Prov-MPLS has only connected and local routes for the two MPLS subnets.</em></p>
 
-![Underlay pings and SSH version](images/06-underlay-ping-ssh-version.png)
-*Figure 6 – SSH version 2 is enabled on Hub-1, and sourced pings from Hub-1 to Branch-1 succeed 5 of 5 over both the MPLS and Internet subnets.*
-
-![SSH login across the underlay](images/07-underlay-ssh-login.png)
-*Figure 7 – Hub-1 runs `ssh -l admin 10.20.20.10` across the MPLS subnet, reaches the Branch-1 prompt, and the session closes after `exit`. The password prompt is not shown.*
-
-### Phase 3 · GRE tunnels
-
-![Hub-1 GRE tunnels](images/08-hub1-gre-tunnels.png)
-*Figure 8 – Both Hub-1 tunnels are up/up with the correct source interface and destination, and both tunnel peers answer 5 of 5 pings.*
-
-![Branch-1 GRE tunnels](images/09-branch1-gre-tunnels.png)
-*Figure 9 – Both Branch-1 tunnels are up/up with the mirrored source and destination, and both tunnel peers answer 5 of 5 pings.*
-
-### Phase 4 · IKEv2 and IPsec
-
-![Hub-1 IKEv2 sessions](images/10-hub1-ikev2-sa.png)
-*Figure 10 – Hub-1 has two IKEv2 SAs in READY state, one per provider path, using AES-CBC-256, SHA-256, DH group 14 and pre-shared key authentication.*
-
-![Branch-1 IKEv2 sessions](images/11-branch1-ikev2-sa.png)
-*Figure 11 – Branch-1 shows the matching two IKEv2 SAs in READY state.*
-
-![IPsec packet counters](images/12-branch1-ipsec-counters.png)
-*Figure 12 – Branch-1 counters: Tunnel1 stays at 45 in every counter, while Tunnel2 encapsulated packets rise from 3608 to 3748 during a 100-ping test. The rise is 140 in each direction, which is more than the 100 echo requests, so the window also includes other traffic. The README does not verify what that other traffic was.*
-
-### Phase 5 · IP SLA and normal-state routing
-
-![IP SLA configuration and statistics](images/13-branch1-ipsla-config-stats.png)
-*Figure 13 – The IP SLA probe targets Hub-1's tunnel address (192.168.2.1), returns OK, and shows 298 successes and 0 failures at this point.*
-
-![Branch-1 baseline track and routes](images/14-branch1-baseline-track-routes.png)
-*Figure 14 – In the normal state, track 10 is Up and the route to the Hub LAN goes through Tunnel2 (192.168.2.1) with distance 1.*
-
-![Branch-1 baseline traceroute](images/15-branch1-baseline-traceroute.png)
-*Figure 15 – The traceroute from the Branch LAN to the Hub LAN has a single hop, 192.168.2.1 (Tunnel2).*
-
-![Hub-1 baseline track and routes](images/16-hub1-baseline-track-routes.png)
-*Figure 16 – Hub-1 has track 10 Up, and its route to the Branch LAN goes through Tunnel2 (192.168.2.2) with distance 1.*
-
-![Hub-1 baseline traceroute](images/17-hub1-baseline-traceroute.png)
-*Figure 17 – The traceroute from the Hub LAN to the Branch LAN has a single hop, 192.168.2.2 (Tunnel2).*
-
-### Phase 6 · Negative test: providers cannot see the private LANs
-
-![Prov-MPLS cannot reach the LANs](images/18-prov-mpls-lan-ping-fails.png)
-*Figure 18 – Pings from Prov-MPLS to both private LANs fail 0 of 5, as expected.*
-
-![Prov-INET cannot reach the LANs](images/19-prov-inet-lan-ping-fails.png)
-*Figure 19 – Pings from Prov-INET to both private LANs fail 0 of 5, as expected.*
-
-### Phase 7 · Failover test: Internet link goes down
-
-![Prov-INET shutdown](images/20-prov-inet-shutdown.png)
-*Figure 20 – Prov-INET Gi0/1, the interface toward Branch-1, is shut down at 15:11:29.735.*
-
-![Branch-1 track and SLA during the outage](images/21-branch1-failover-track-sla.png)
-*Figure 21 – Branch-1 logs track 10 going from Up to Down at 15:11:34.110, and the SLA returns Timeout. The cumulative statistics show 430 successes and 27 failures. Tunnel2 still shows up/up, so only the IP SLA detects the outage.*
-
-![Branch-1 routes during the outage](images/22-branch1-failover-routes-traceroute.png)
-*Figure 22 – The Branch route to the Hub LAN becomes the backup 192.168.100.0/24 [50/0] via 192.168.1.1. Ping succeeds 5 of 5, and the traceroute shows the MPLS tunnel hop 192.168.1.1.*
-
-![Hub-1 track and routes during the outage](images/23-hub1-failover-track-routes.png)
-*Figure 23 – Hub-1's track 10 is Down (Timeout), and its route to the Branch LAN moves to the MPLS tunnel: 192.168.200.0/24 [50/0] via 192.168.1.2.*
-
-![Hub-1 traceroute and ping during the outage](images/24-hub1-failover-traceroute.png)
-*Figure 24 – From the Hub LAN, the traceroute shows the MPLS tunnel hop 192.168.1.2, and the ping to the Branch LAN succeeds 5 of 5.*
-
-### Phase 8 · Failback test: provider recovers
-
-![Prov-INET restored](images/25-prov-inet-restore.png)
-*Figure 25 – Prov-INET Gi0/1 is brought back up with `no shutdown`, and the interface logs up at 15:23:20.077.*
-
-![Branch-1 failback log and track](images/26-branch1-failback-track-log.png)
-*Figure 26 – Branch-1 logs track 10 going from Down to Up at 15:23:19.109, and the track is Up again. The earlier Up to Down entry is at 15:11:34.110.*
-
-![Branch-1 routes after recovery](images/27-branch1-failback-routes-traceroute.png)
-*Figure 27 – Branch-1's route to the Hub LAN is back on Tunnel2 (192.168.2.1) with distance 1, and the traceroute shows that hop.*
-
-![Hub-1 track and traceroute after recovery](images/28-hub1-failback-track-traceroute.png)
-*Figure 28 – Hub-1 logs track 10 going from Down to Up at 15:23:20.042, its track is Up, and the traceroute shows the Internet tunnel hop 192.168.2.2.*
-
-![Hub-1 routes after recovery](images/29-hub1-failback-routes.png)
-*Figure 29 – Hub-1's route to the Branch LAN is back on Tunnel2 (192.168.2.2) with distance 1.*
+<p align="center">
+  <img src="images/05-prov-inet-interfaces-routes.png" alt="Prov-INET interfaces and routes" width="95%">
+</p>
+<p align="center"><em>Figure 05 · Prov-INET has only connected and local routes for the two Internet subnets.</em></p>
 
 ---
 
-## ✅ Test results
+## 04 · 📡 Underlay reachability and SSH
+
+![bar](https://img.shields.io/badge/04-UNDERLAY%20PINGS%20AND%20SSH-701A75?style=for-the-badge&labelColor=C026D3)
+
+<p align="center">
+  <img src="images/06-underlay-ping-ssh-version.png" alt="Underlay pings and SSH version" width="95%">
+</p>
+<p align="center"><em>Figure 06 · SSH version 2 is enabled on Hub-1, and sourced pings from Hub-1 to Branch-1 succeed 5 of 5 over both the MPLS and Internet subnets.</em></p>
+
+<p align="center">
+  <img src="images/07-underlay-ssh-login.png" alt="SSH login across the underlay" width="95%">
+</p>
+<p align="center"><em>Figure 07 · Hub-1 runs <code>ssh -l admin 10.20.20.10</code> across the MPLS subnet, reaches the Branch-1 prompt, and the session closes after <code>exit</code>. The password prompt is not shown.</em></p>
+
+---
+
+## 05 · 🚇 GRE tunnels
+
+![bar](https://img.shields.io/badge/05-GRE%20TUNNELS-701A75?style=for-the-badge&labelColor=C026D3)
+
+<p align="center">
+  <img src="images/08-hub1-gre-tunnels.png" alt="Hub-1 GRE tunnels" width="95%">
+</p>
+<p align="center"><em>Figure 08 · Both Hub-1 tunnels are up/up with the correct source interface and destination, and both tunnel peers answer 5 of 5 pings.</em></p>
+
+<p align="center">
+  <img src="images/09-branch1-gre-tunnels.png" alt="Branch-1 GRE tunnels" width="95%">
+</p>
+<p align="center"><em>Figure 09 · Both Branch-1 tunnels are up/up with the mirrored source and destination, and both tunnel peers answer 5 of 5 pings.</em></p>
+
+---
+
+## 06 · 🔒 IKEv2 and IPsec
+
+![bar](https://img.shields.io/badge/06-IKEV2%20AND%20IPSEC-701A75?style=for-the-badge&labelColor=C026D3)
+
+### Security associations
+
+<p align="center">
+  <img src="images/10-hub1-ikev2-sa.png" alt="Hub-1 IKEv2 sessions" width="95%">
+</p>
+<p align="center"><em>Figure 10 · Hub-1 has two IKEv2 SAs in READY state, one per provider path, using AES-CBC-256, SHA-256, DH group 14 and pre-shared key authentication.</em></p>
+
+<p align="center">
+  <img src="images/11-branch1-ikev2-sa.png" alt="Branch-1 IKEv2 sessions" width="95%">
+</p>
+<p align="center"><em>Figure 11 · Branch-1 shows the matching two IKEv2 SAs in READY state.</em></p>
+
+### Encrypted traffic counters
+
+<p align="center">
+  <img src="images/12-branch1-ipsec-counters.png" alt="IPsec packet counters" width="95%">
+</p>
+<p align="center"><em>Figure 12 · Branch-1 counters: Tunnel1 stays at 45 in every counter, while Tunnel2 encapsulated packets rise from 3608 to 3748 during a 100-ping test. The rise is 140 in each direction, which is more than the 100 echo requests, so the window also includes other traffic. The screenshots do not show what that other traffic was.</em></p>
+
+---
+
+## 07 · ⏱️ IP SLA and normal state
+
+![bar](https://img.shields.io/badge/07-IP%20SLA%20AND%20NORMAL%20STATE-701A75?style=for-the-badge&labelColor=C026D3)
+
+### The probe
+
+<p align="center">
+  <img src="images/13-branch1-ipsla-config-stats.png" alt="IP SLA configuration and statistics" width="95%">
+</p>
+<p align="center"><em>Figure 13 · The IP SLA probe targets Hub-1's tunnel address (192.168.2.1), returns OK, and shows 298 successes and 0 failures at this point.</em></p>
+
+### Branch-1 in the normal state
+
+<p align="center">
+  <img src="images/14-branch1-baseline-track-routes.png" alt="Branch-1 baseline track and routes" width="95%">
+</p>
+<p align="center"><em>Figure 14 · In the normal state, track 10 is Up and the route to the Hub LAN goes through Tunnel2 (192.168.2.1) with distance 1.</em></p>
+
+<p align="center">
+  <img src="images/15-branch1-baseline-traceroute.png" alt="Branch-1 baseline traceroute" width="95%">
+</p>
+<p align="center"><em>Figure 15 · The traceroute from the Branch LAN to the Hub LAN has a single hop, 192.168.2.1 (Tunnel2).</em></p>
+
+### Hub-1 in the normal state
+
+<p align="center">
+  <img src="images/16-hub1-baseline-track-routes.png" alt="Hub-1 baseline track and routes" width="95%">
+</p>
+<p align="center"><em>Figure 16 · Hub-1 has track 10 Up, and its route to the Branch LAN goes through Tunnel2 (192.168.2.2) with distance 1.</em></p>
+
+<p align="center">
+  <img src="images/17-hub1-baseline-traceroute.png" alt="Hub-1 baseline traceroute" width="95%">
+</p>
+<p align="center"><em>Figure 17 · The traceroute from the Hub LAN to the Branch LAN has a single hop, 192.168.2.2 (Tunnel2).</em></p>
+
+---
+
+## 08 · 🙈 Providers cannot see the LANs
+
+![bar](https://img.shields.io/badge/08-PROVIDERS%20CANNOT%20SEE%20THE%20LANS-701A75?style=for-the-badge&labelColor=C026D3)
+
+<p align="center">
+  <img src="images/18-prov-mpls-lan-ping-fails.png" alt="Prov-MPLS cannot reach the LANs" width="95%">
+</p>
+<p align="center"><em>Figure 18 · Pings from Prov-MPLS to both private LANs fail 0 of 5, as expected.</em></p>
+
+<p align="center">
+  <img src="images/19-prov-inet-lan-ping-fails.png" alt="Prov-INET cannot reach the LANs" width="95%">
+</p>
+<p align="center"><em>Figure 19 · Pings from Prov-INET to both private LANs fail 0 of 5, as expected.</em></p>
+
+---
+
+## 09 · 💥 Failover test: Internet link goes down
+
+![bar](https://img.shields.io/badge/09-FAILOVER%20TEST-701A75?style=for-the-badge&labelColor=C026D3)
+
+### The trigger
+
+<p align="center">
+  <img src="images/20-prov-inet-shutdown.png" alt="Prov-INET shutdown" width="95%">
+</p>
+<p align="center"><em>Figure 20 · Prov-INET Gi0/1, the interface toward Branch-1, is shut down at 15:11:29.735.</em></p>
+
+### Branch-1 during the outage
+
+<p align="center">
+  <img src="images/21-branch1-failover-track-sla.png" alt="Branch-1 track and SLA during the outage" width="95%">
+</p>
+<p align="center"><em>Figure 21 · Branch-1 logs track 10 going from Up to Down at 15:11:34.110, and the SLA returns Timeout. The cumulative statistics show 430 successes and 27 failures. Tunnel2 still shows up/up, so only the IP SLA detects the outage.</em></p>
+
+<p align="center">
+  <img src="images/22-branch1-failover-routes-traceroute.png" alt="Branch-1 routes during the outage" width="95%">
+</p>
+<p align="center"><em>Figure 22 · The Branch route to the Hub LAN becomes the backup 192.168.100.0/24 [50/0] via 192.168.1.1. Ping succeeds 5 of 5, and the traceroute shows the MPLS tunnel hop 192.168.1.1.</em></p>
+
+### Hub-1 during the outage
+
+<p align="center">
+  <img src="images/23-hub1-failover-track-routes.png" alt="Hub-1 track and routes during the outage" width="95%">
+</p>
+<p align="center"><em>Figure 23 · Hub-1's track 10 is Down (Timeout), and its route to the Branch LAN moves to the MPLS tunnel: 192.168.200.0/24 [50/0] via 192.168.1.2.</em></p>
+
+<p align="center">
+  <img src="images/24-hub1-failover-traceroute.png" alt="Hub-1 traceroute and ping during the outage" width="95%">
+</p>
+<p align="center"><em>Figure 24 · From the Hub LAN, the traceroute shows the MPLS tunnel hop 192.168.1.2, and the ping to the Branch LAN succeeds 5 of 5.</em></p>
+
+---
+
+## 10 · 🔁 Failback test: provider recovers
+
+![bar](https://img.shields.io/badge/10-FAILBACK%20TEST-701A75?style=for-the-badge&labelColor=C026D3)
+
+### The recovery
+
+<p align="center">
+  <img src="images/25-prov-inet-restore.png" alt="Prov-INET restored" width="95%">
+</p>
+<p align="center"><em>Figure 25 · Prov-INET Gi0/1 is brought back up with <code>no shutdown</code>, and the interface logs up at 15:23:20.077.</em></p>
+
+### Branch-1 after recovery
+
+<p align="center">
+  <img src="images/26-branch1-failback-track-log.png" alt="Branch-1 failback log and track" width="95%">
+</p>
+<p align="center"><em>Figure 26 · Branch-1 logs track 10 going from Down to Up at 15:23:19.109, and the track is Up again. The earlier Up to Down entry is at 15:11:34.110.</em></p>
+
+<p align="center">
+  <img src="images/27-branch1-failback-routes-traceroute.png" alt="Branch-1 routes after recovery" width="95%">
+</p>
+<p align="center"><em>Figure 27 · Branch-1's route to the Hub LAN is back on Tunnel2 (192.168.2.1) with distance 1, and the traceroute shows that hop.</em></p>
+
+### Hub-1 after recovery
+
+<p align="center">
+  <img src="images/28-hub1-failback-track-traceroute.png" alt="Hub-1 track and traceroute after recovery" width="95%">
+</p>
+<p align="center"><em>Figure 28 · Hub-1 logs track 10 going from Down to Up at 15:23:20.042, its track is Up, and the traceroute shows the Internet tunnel hop 192.168.2.2.</em></p>
+
+<p align="center">
+  <img src="images/29-hub1-failback-routes.png" alt="Hub-1 routes after recovery" width="95%">
+</p>
+<p align="center"><em>Figure 29 · Hub-1's route to the Branch LAN is back on Tunnel2 (192.168.2.2) with distance 1.</em></p>
+
+---
+
+## 11 · ✅ Test results
+
+![bar](https://img.shields.io/badge/11-TEST%20RESULTS-701A75?style=for-the-badge&labelColor=C026D3)
 
 | # | Check | Expected | Result | Evidence |
 |---|---|---|---|---|
@@ -273,22 +375,34 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 | 6 | IP SLA healthy in the normal state | Return code OK, 0 failures | ✅ Pass | Fig. 13 |
 | 7 | Primary path is the Internet tunnel, both directions | Track Up, route via Tunnel2 with distance 1, one-hop traceroute | ✅ Pass | Fig. 14 to 17 |
 | 8 | Providers cannot reach the private LANs | 0 of 5 pings | ✅ Pass | Fig. 18, 19 |
-| 9 | Failover to MPLS after Prov-INET Gi0/1 shutdown (Branch-1) | Track Down, backup route with distance 50 | ✅ Pass. Track Down 4.4 s after the shutdown (calculated from log timestamps, see Observations) | Fig. 20 to 22 |
+| 9 | Failover to MPLS after Prov-INET Gi0/1 shutdown (Branch-1) | Track Down, backup route with distance 50 | ✅ Pass. Track Down 4.4 s after the shutdown (calculated from log timestamps, see section 13) | Fig. 20 to 22 |
 | 10 | Interface status alone detects the outage | Tunnel2 reports down | ✅ Pass as an observation. Tunnel2 stayed up/up while the track was Down | Fig. 21 |
 | 11 | Traffic continues over MPLS during the outage | Pings succeed in both directions | ✅ Pass, 5 of 5 from Branch-1 and 5 of 5 from Hub-1 | Fig. 22, 24 |
 | 12 | Hub-1 failover timing | Time of Hub-1 track Down | ➖ Not captured. No Hub-1 log entry for the Down event is shown | Fig. 23 |
 | 13 | Failback to the Internet tunnel after recovery | Track Up, route via Tunnel2 with distance 1 | ✅ Pass, both directions | Fig. 26 to 29 |
-| 14 | Failback timing compared across both routers | Consistent order of events | ➖ Not captured on one clock, see Observations | Fig. 25, 26 |
+| 14 | Failback timing compared across both routers | Consistent order of events | ➖ Not captured on one clock, see section 13 | Fig. 25, 26 |
 
 ---
 
-## 🛠️ Troubleshooting log
+## 12 · 🧰 Failure matrix
 
-No troubleshooting problems are recorded in the screenshots or the original notes for this lab.
+![bar](https://img.shields.io/badge/12-FAILURE%20MATRIX-701A75?style=for-the-badge&labelColor=C026D3)
+
+No build problems were recorded for this lab, so this matrix covers the failures that were tested on purpose.
+
+| Symptom | What it means | How it was tested | Result | Evidence |
+|---|---|---|---|---|
+| Tunnel2 shows up/up but the Internet path is dead | Interface status shows only the local tunnel state, not the far end | Shut down Prov-INET Gi0/1 | Tunnel2 stayed up/up, the IP SLA timed out and track 10 went Down | Fig. 21 |
+| The primary route must leave the table when the path fails | Track 10 ties the primary static route to the IP SLA result | Same shutdown, checked Branch-1 | Route changed to the backup 192.168.100.0/24 [50/0] via 192.168.1.1. Ping 5 of 5 over the MPLS tunnel hop | Fig. 22 |
+| Hub-1 must fail over as well | Hub-1 has its own track and floating route | Same shutdown, checked Hub-1 | Track Down, route to the Branch LAN via 192.168.1.2 [50/0]. Ping 5 of 5 | Fig. 23, 24 |
+| Traffic must return to the Internet tunnel after repair | The track comes back Up and the primary route returns | Brought Prov-INET Gi0/1 back up | Track Up on both routers, routes via Tunnel2 with distance 1 | Fig. 25 to 29 |
+| Providers must not carry the private LANs | Providers hold only their connected routes | Pinged both LANs from each provider | 0 of 5 on both providers | Fig. 18, 19 |
 
 ---
 
-## 🔍 Observations and limitations
+## 13 · 🔍 Observations and limitations
+
+![bar](https://img.shields.io/badge/13-OBSERVATIONS%20AND%20LIMITS-701A75?style=for-the-badge&labelColor=C026D3)
 
 **Finding:** The Tunnel2 interface stayed up/up during the outage, so the interface status alone would have missed the failure. The IP SLA probe tests the real path to 192.168.2.1, so it detected the outage. In an interview, you can say: "Interface status only shows the local port and tunnel state. My IP SLA probe tested the real path to the far end, so it caught the failure that the interface status missed."
 
@@ -304,7 +418,9 @@ No troubleshooting problems are recorded in the screenshots or the original note
 
 ---
 
-## 🧭 Possible next steps
+## 14 · 🚀 Possible next steps
+
+![bar](https://img.shields.io/badge/14-NEXT%20STEPS-701A75?style=for-the-badge&labelColor=C026D3)
 
 These are suggestions for future work. None of them were tested in this lab.
 
@@ -315,13 +431,17 @@ These are suggestions for future work. None of them were tested in this lab.
 
 ---
 
-## 🎯 Skills demonstrated
+## 15 · 🎯 Skills demonstrated
+
+![bar](https://img.shields.io/badge/15-SKILLS%20DEMONSTRATED-701A75?style=for-the-badge&labelColor=C026D3)
 
 `GRE tunnels` · `IPsec` · `IKEv2` · `IP SLA` · `Track objects` · `Floating static routes` · `Administrative distance` · `Failover testing` · `Failback testing` · `Cisco IOS` · `Cisco CML`
 
 ---
 
-## 📂 Repository structure
+## 16 · 📂 Repository structure
+
+![bar](https://img.shields.io/badge/16-REPOSITORY%20STRUCTURE-701A75?style=for-the-badge&labelColor=C026D3)
 
 ```text
 sd-wan-dual-transport-failover/
