@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=230&section=header&text=SD-WAN%20Dual%20Transport%20Failover&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Hub-and-branch%20WAN%20with%20GRE%2C%20IKEv2%2FIPsec%20and%20IP%20SLA%20failover&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="SD-WAN Dual Transport Failover banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C026D3,50:701A75,100:0F172A&height=230&section=header&text=SD-WAN%20Dual%20Transport%20Failover&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Hub-and-branch%20WAN%20with%20GRE%2C%20IKEv2%2FIPsec%20and%20IP%20SLA%20failover&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="SD-WAN Dual Transport Failover banner"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=900&color=38BDF8&center=true&vCenter=true&width=780&lines=Dual+transport+GRE+tunnels+over+MPLS+and+Internet;IKEv2%2FIPsec+encryption+on+both+tunnels;IP+SLA+failover+and+failback+verified+in+CML" alt="Typing animation"/>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=900&color=F0ABFC&center=true&vCenter=true&width=780&lines=Dual+transport+GRE+tunnels+over+MPLS+and+Internet;IKEv2%2FIPsec+encryption+on+both+tunnels;IP+SLA+failover+and+failback+verified+in+CML" alt="Typing animation"/>
 
 <br/>
 
-![Cisco CML](https://img.shields.io/badge/Platform-Cisco_CML-049fd9?style=for-the-badge&logo=cisco&logoColor=white)
-![IOSv](https://img.shields.io/badge/Devices-IOSv-1ba0d7?style=for-the-badge)
-![GRE](https://img.shields.io/badge/Tunnels-GRE-0969DA?style=for-the-badge)
-![IKEv2](https://img.shields.io/badge/Encryption-IKEv2%2FIPsec-1f6feb?style=for-the-badge)
-![IP SLA](https://img.shields.io/badge/Failover-IP_SLA-F97316?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+![Cisco CML](https://img.shields.io/badge/Platform-Cisco_CML-C026D3?style=for-the-badge&logo=cisco&logoColor=white)
+![IOSv](https://img.shields.io/badge/Devices-IOSv-86198F?style=for-the-badge)
+![GRE](https://img.shields.io/badge/Tunnels-GRE-A21CAF?style=for-the-badge)
+![IKEv2](https://img.shields.io/badge/Encryption-IKEv2%2FIPsec-701A75?style=for-the-badge)
+![IP SLA](https://img.shields.io/badge/Failover-IP_SLA-FB7185?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-9D174D?style=for-the-badge)
 
 [Overview](#-overview) · [Topology](#-topology) · [Design](#-design-summary) · [Evidence](#-evidence-walkthrough) · [Results](#-test-results) · [Limitations](#-observations-and-limitations) · [Next steps](#-possible-next-steps)
 
@@ -326,44 +326,13 @@ These are suggestions for future work. None of them were tested in this lab.
 ```text
 sd-wan-dual-transport-failover/
 ├── README.md
-└── images/
-    ├── 01-topology.png
-    ├── 02-hub1-interfaces-routes.png
-    ├── 03-branch1-interfaces-routes.png
-    ├── 04-prov-mpls-interfaces-routes.png
-    ├── 05-prov-inet-interfaces-routes.png
-    ├── 06-underlay-ping-ssh-version.png
-    ├── 07-underlay-ssh-login.png
-    ├── 08-hub1-gre-tunnels.png
-    ├── 09-branch1-gre-tunnels.png
-    ├── 10-hub1-ikev2-sa.png
-    ├── 11-branch1-ikev2-sa.png
-    ├── 12-branch1-ipsec-counters.png
-    ├── 13-branch1-ipsla-config-stats.png
-    ├── 14-branch1-baseline-track-routes.png
-    ├── 15-branch1-baseline-traceroute.png
-    ├── 16-hub1-baseline-track-routes.png
-    ├── 17-hub1-baseline-traceroute.png
-    ├── 18-prov-mpls-lan-ping-fails.png
-    ├── 19-prov-inet-lan-ping-fails.png
-    ├── 20-prov-inet-shutdown.png
-    ├── 21-branch1-failover-track-sla.png
-    ├── 22-branch1-failover-routes-traceroute.png
-    ├── 23-hub1-failover-track-routes.png
-    ├── 24-hub1-failover-traceroute.png
-    ├── 25-prov-inet-restore.png
-    ├── 26-branch1-failback-track-log.png
-    ├── 27-branch1-failback-routes-traceroute.png
-    ├── 28-hub1-failback-track-traceroute.png
-    └── 29-hub1-failback-routes.png
+└── images/ 29 numbered evidence pictures
 ```
 
 ---
 
 <div align="center">
 
-<sub>Built and documented by Mlungisi</sub>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" width="100%" alt="footer banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:701A75,100:C026D3&height=180&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=28&fontColor=ffffff&fontAlignY=58&desc=Network%20Engineer%20%7C%20Johannesburg%2C%20South%20Africa%20%7C%20SD-WAN%20Dual%20Transport%20Failover%20Lab&descSize=14&descAlignY=78" width="100%" alt="footer banner"/>
 
 </div>
