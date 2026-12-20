@@ -51,6 +51,7 @@ flowchart LR
   INET -- "172.16.20.0/24" --- BR
 ```
 
+
 ![Topology](images/01-topology.png)
 
 *Figure 1 – CML topology showing Hub-1, Branch-1, Prov-MPLS, Prov-INET, and the transport and tunnel subnets.*
