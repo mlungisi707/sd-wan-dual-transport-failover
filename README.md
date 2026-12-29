@@ -1,17 +1,15 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C026D3,50:701A75,100:0F172A&height=230&section=header&text=SD-WAN%20Dual%20Transport%20Failover&fontSize=50&fontColor=ffffff&fontAlignY=38&desc=Hub-and-branch%20WAN%20with%20GRE%2C%20IKEv2%2FIPsec%20and%20IP%20SLA%20failover&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="SD-WAN Dual Transport Failover banner"/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=900&color=F0ABFC&center=true&vCenter=true&width=780&lines=Dual+transport+GRE+tunnels+over+MPLS+and+Internet;IKEv2%2FIPsec+encryption+on+both+tunnels;IP+SLA+failover+and+failback+verified+in+CML" alt="Typing animation"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:D946EF,50:A21CAF,100:4A044E&height=230&section=header&text=SD-WAN%20Dual%20Transport%20Failover&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Hub-and-branch%20WAN%20with%20GRE%2C%20IKEv2%2FIPsec%20and%20IP%20SLA%20failover&descSize=17&descAlignY=60&animation=fadeIn" width="100%" alt="SD-WAN Dual Transport Failover banner"/>
 
 <br/>
 
-![Cisco CML](https://img.shields.io/badge/Platform-Cisco_CML-C026D3?style=for-the-badge&logo=cisco&logoColor=white)
-![IOSv](https://img.shields.io/badge/Devices-IOSv-86198F?style=for-the-badge)
-![GRE](https://img.shields.io/badge/Tunnels-GRE-A21CAF?style=for-the-badge)
-![IKEv2](https://img.shields.io/badge/Encryption-IKEv2%2FIPsec-701A75?style=for-the-badge)
-![IP SLA](https://img.shields.io/badge/Failover-IP_SLA-FB7185?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Completed-9D174D?style=for-the-badge)
+![Cisco CML](https://img.shields.io/badge/Platform-Cisco_CML-C026D3?style=for-the-badge&labelColor=4A044E&logo=cisco&logoColor=white)
+![IOSv](https://img.shields.io/badge/Devices-IOSv-86198F?style=for-the-badge&labelColor=4A044E)
+![GRE](https://img.shields.io/badge/Tunnels-GRE-A21CAF?style=for-the-badge&labelColor=4A044E)
+![IKEv2](https://img.shields.io/badge/Encryption-IKEv2%2FIPsec-701A75?style=for-the-badge&labelColor=4A044E)
+![IP SLA](https://img.shields.io/badge/Failover-IP_SLA-C026D3?style=for-the-badge&labelColor=4A044E)
+![Status](https://img.shields.io/badge/Status-Completed-86198F?style=for-the-badge&labelColor=4A044E)
 
 </div>
 
@@ -37,7 +35,7 @@ The lab tests normal operation, a failure of the Internet link, and recovery. Th
 
 ## 01 · 🧭 Network design
 
-![bar](https://img.shields.io/badge/01-NETWORK%20DESIGN-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/01-NETWORK%20DESIGN-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 <p align="center">
   <img src="images/01-topology.png" alt="CML topology" width="95%">
@@ -74,7 +72,7 @@ The lab tests normal operation, a failure of the Internet link, and recovery. Th
 
 ## 02 · 🔐 Design summary
 
-![bar](https://img.shields.io/badge/02-TUNNELS%20%C2%B7%20IPSEC%20%C2%B7%20IP%20SLA-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/02-TUNNELS%20%C2%B7%20IPSEC%20%C2%B7%20IP%20SLA-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 | Area | Choice |
 |---|---|
@@ -149,7 +147,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 03 · 🧱 Underlay addressing and routes
 
-![bar](https://img.shields.io/badge/03-UNDERLAY%20ADDRESSING%20AND%20ROUTES-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/03-UNDERLAY%20ADDRESSING%20AND%20ROUTES-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 ### Site routers
 
@@ -179,7 +177,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 04 · 📡 Underlay reachability and SSH
 
-![bar](https://img.shields.io/badge/04-UNDERLAY%20PINGS%20AND%20SSH-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/04-UNDERLAY%20PINGS%20AND%20SSH-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 <p align="center">
   <img src="images/06-underlay-ping-ssh-version.png" alt="Underlay pings and SSH version" width="95%">
@@ -195,7 +193,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 05 · 🚇 GRE tunnels
 
-![bar](https://img.shields.io/badge/05-GRE%20TUNNELS-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/05-GRE%20TUNNELS-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 <p align="center">
   <img src="images/08-hub1-gre-tunnels.png" alt="Hub-1 GRE tunnels" width="95%">
@@ -211,7 +209,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 06 · 🔒 IKEv2 and IPsec
 
-![bar](https://img.shields.io/badge/06-IKEV2%20AND%20IPSEC-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/06-IKEV2%20AND%20IPSEC-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 ### Security associations
 
@@ -236,7 +234,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 07 · ⏱️ IP SLA and normal state
 
-![bar](https://img.shields.io/badge/07-IP%20SLA%20AND%20NORMAL%20STATE-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/07-IP%20SLA%20AND%20NORMAL%20STATE-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 ### The probe
 
@@ -273,7 +271,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 08 · 🙈 Providers cannot see the LANs
 
-![bar](https://img.shields.io/badge/08-PROVIDERS%20CANNOT%20SEE%20THE%20LANS-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/08-PROVIDERS%20CANNOT%20SEE%20THE%20LANS-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 <p align="center">
   <img src="images/18-prov-mpls-lan-ping-fails.png" alt="Prov-MPLS cannot reach the LANs" width="95%">
@@ -289,7 +287,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 09 · 💥 Failover test: Internet link goes down
 
-![bar](https://img.shields.io/badge/09-FAILOVER%20TEST-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/09-FAILOVER%20TEST-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 ### The trigger
 
@@ -326,7 +324,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 10 · 🔁 Failback test: provider recovers
 
-![bar](https://img.shields.io/badge/10-FAILBACK%20TEST-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/10-FAILBACK%20TEST-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 ### The recovery
 
@@ -363,7 +361,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 11 · ✅ Test results
 
-![bar](https://img.shields.io/badge/11-TEST%20RESULTS-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/11-TEST%20RESULTS-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 | # | Check | Expected | Result | Evidence |
 |---|---|---|---|---|
@@ -386,7 +384,7 @@ ip route 192.168.100.0 255.255.255.0 192.168.1.1 50
 
 ## 12 · 🧰 Failure matrix
 
-![bar](https://img.shields.io/badge/12-FAILURE%20MATRIX-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/12-FAILURE%20MATRIX-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 No build problems were recorded for this lab, so this matrix covers the failures that were tested on purpose.
 
@@ -402,7 +400,7 @@ No build problems were recorded for this lab, so this matrix covers the failures
 
 ## 13 · 🔍 Observations and limitations
 
-![bar](https://img.shields.io/badge/13-OBSERVATIONS%20AND%20LIMITS-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/13-OBSERVATIONS%20AND%20LIMITS-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 **Finding:** The Tunnel2 interface stayed up/up during the outage, so the interface status alone would have missed the failure. The IP SLA probe tests the real path to 192.168.2.1, so it detected the outage. In an interview, you can say: "Interface status only shows the local port and tunnel state. My IP SLA probe tested the real path to the far end, so it caught the failure that the interface status missed."
 
@@ -420,7 +418,7 @@ No build problems were recorded for this lab, so this matrix covers the failures
 
 ## 14 · 🚀 Possible next steps
 
-![bar](https://img.shields.io/badge/14-NEXT%20STEPS-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/14-NEXT%20STEPS-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 These are suggestions for future work. None of them were tested in this lab.
 
@@ -433,7 +431,7 @@ These are suggestions for future work. None of them were tested in this lab.
 
 ## 15 · 🎯 Skills demonstrated
 
-![bar](https://img.shields.io/badge/15-SKILLS%20DEMONSTRATED-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/15-SKILLS%20DEMONSTRATED-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 `GRE tunnels` · `IPsec` · `IKEv2` · `IP SLA` · `Track objects` · `Floating static routes` · `Administrative distance` · `Failover testing` · `Failback testing` · `Cisco IOS` · `Cisco CML`
 
@@ -441,7 +439,7 @@ These are suggestions for future work. None of them were tested in this lab.
 
 ## 16 · 📂 Repository structure
 
-![bar](https://img.shields.io/badge/16-REPOSITORY%20STRUCTURE-701A75?style=for-the-badge&labelColor=C026D3)
+![bar](https://img.shields.io/badge/16-REPOSITORY%20STRUCTURE-A21CAF?style=for-the-badge&labelColor=4A044E)
 
 ```text
 sd-wan-dual-transport-failover/
@@ -453,6 +451,6 @@ sd-wan-dual-transport-failover/
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:701A75,100:C026D3&height=180&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=28&fontColor=ffffff&fontAlignY=58&desc=Network%20Engineer%20%7C%20Johannesburg%2C%20South%20Africa%20%7C%20SD-WAN%20Dual%20Transport%20Failover%20Lab&descSize=14&descAlignY=78" width="100%" alt="footer banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4A044E,50:A21CAF,100:D946EF&height=180&section=footer&text=Built%20and%20tested%20by%20Mlungisi&fontSize=28&fontColor=ffffff&fontAlignY=58&desc=Network%20Engineer%20%7C%20Johannesburg%2C%20South%20Africa%20%7C%20SD-WAN%20Dual%20Transport%20Failover%20&descSize=14&descAlignY=78" width="100%" alt="footer banner"/>
 
 </div>
